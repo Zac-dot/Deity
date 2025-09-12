@@ -6,7 +6,6 @@
         "org.libreoffice.LibreOffice"
     ],
     "remove": [
-        "page.tesk.Refine",
         "me.iepure.devtoolbox",
         "sh.loft.devpod"
     ]
