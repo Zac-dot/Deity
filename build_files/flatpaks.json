@@ -6,7 +6,6 @@
         "org.libreoffice.LibreOffice"
     ],
     "remove": [
-        "me.iepure.devtoolbox",
-        "sh.loft.devpod"
+        ""
     ]
 }
