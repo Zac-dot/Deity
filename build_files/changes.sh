@@ -1,0 +1,15 @@
+#!/bin/bash
+# changes.sh
+# Description: Script to apply changes to the base image such as removing packages, flatpaks, etc.
+
+set -euox pipefail
+
+# Use 'dnf5 remove' to uninstall default packages you don't want.
+# Find the package names with 'rpm -qf /path/to/file' on your system.
+
+# Removes unused GNOME Extensions to declutter the UI
+dnf5 remove -y \
+    gnome-shell-extension-launch-new-instance \
+    gnome-shell-extension-apps-menu \
+    gnome-shell-extension-window-list
+

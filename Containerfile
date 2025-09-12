@@ -1,9 +1,10 @@
 # Allow build scripts to be referenced without being copied into the final image
 FROM scratch AS ctx
-COPY build_files /
+COPY / /
 
 # Base Image
-FROM ghcr.io/ublue-os/bluefin:stable
+# Based on Bluefin DX stable (Bluefin + Devloper Tools)
+FROM ghcr.io/ublue-os/bluefin-dx:stable
 
 ### MODIFICATIONS
 ## make modifications desired in your image and install packages by modifying the build.sh script
