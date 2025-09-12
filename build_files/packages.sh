@@ -9,6 +9,16 @@ set -euox pipefail
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
 
+# Install Flatpaks from the JSON file
+jq -r '.install[]' "/ctx/build_files/flatpaks.json" | while read -r flatpak; do
+    # Skip empty lines
+    if [[ -z "$flatpak" ]]; then
+        continue
+    fi
+    echo "Installing Flatpak: $flatpak"
+    flatpak install -y flathub "$flatpak"
+done
+
 # this installs a package from fedora repos
 # dnf5 install -y tmux 
 

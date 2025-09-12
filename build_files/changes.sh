@@ -13,3 +13,12 @@ dnf5 remove -y \
     gnome-shell-extension-apps-menu \
     gnome-shell-extension-window-list
 
+# Remove Flatpaks from the JSON file
+jq -r '.remove[]' "/ctx/build_files/flatpaks.json" | while read -r flatpak; do
+    # Skip empty lines
+    if [[ -z "$flatpak" ]]; then
+        continue
+    fi
+    echo "Removing Flatpak: $flatpak"
+    flatpak uninstall -y "$flatpak"
+done
