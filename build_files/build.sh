@@ -4,7 +4,7 @@ set -eou pipefail
 
 # Changes needed to remove packages, flatpaks, etc.
 echo "::group:: Applying changes from changes.sh"
-/ctx/build_files/hanges.sh
+/ctx/build_files/changes.sh
 echo "::endgroup::"
 
 ### Install packages
