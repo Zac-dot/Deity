@@ -9,15 +9,9 @@ set -euox pipefail
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
 
-# Install Flatpaks from the JSON file
-jq -r '.install[]' "/ctx/flatpaks.json" | while read -r flatpak; do
-    # Skip empty lines
-    if [[ -z "$flatpak" ]]; then
-        continue
-    fi
-    echo "Installing Flatpak: $flatpak"
-    flatpak install --system -y flathub "$flatpak"
-done
+# Echo in additional just recipes
+echo "Adding on Deity just recipes"
+echo "import \"/usr/share/deity/just/deity.just\"" >>/usr/share/ublue-os/justfile
 
 # this installs a package from fedora repos
 # dnf5 install -y tmux 
