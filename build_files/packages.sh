@@ -10,7 +10,7 @@ set -euox pipefail
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/39/x86_64/repoview/index.html&protocol=https&redirect=1
 
 # Install Flatpaks from the JSON file
-jq -r '.install[]' "/ctx/build_files/flatpaks.json" | while read -r flatpak; do
+jq -r '.install[]' "/ctx/flatpaks.json" | while read -r flatpak; do
     # Skip empty lines
     if [[ -z "$flatpak" ]]; then
         continue
