@@ -16,7 +16,7 @@ jq -r '.install[]' "/ctx/flatpaks.json" | while read -r flatpak; do
         continue
     fi
     echo "Installing Flatpak: $flatpak"
-    flatpak install -y flathub "$flatpak"
+    flatpak install --system -y flathub "$flatpak"
 done
 
 # this installs a package from fedora repos

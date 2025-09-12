@@ -20,5 +20,5 @@ jq -r '.remove[]' "/ctx/flatpaks.json" | while read -r flatpak; do
         continue
     fi
     echo "Removing Flatpak: $flatpak"
-    flatpak uninstall -y "$flatpak"
+    flatpak uninstall --system -y "$flatpak"
 done
